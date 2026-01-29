@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Doctor </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="./imag/Logo.png" alt="Smart Doctor Logo" class="logo-img">
+            </div>
+            <ul class="nav-menu">
+                <li><a onclick="showPage('home')" class="nav-link active" data-key="home">Home</a></li>
+                <li><a onclick="showPage('about')" class="nav-link" data-key="about">About</a></li>
+                <li><a onclick="showPage('symptoms')" class="nav-link" data-key="symptoms">Check Symptoms</a></li>
+                <li><a onclick="showPage('diseases')" class="nav-link" data-key="diseases">Diseases</a></li>
+                <li><a onclick="showPage('contact')" class="nav-link" data-key="contact">Contact</a></li>
+                <li>
+                    <button class="translate-btn" onclick="toggleLanguage()">
+                        <span class="language-text">العربية</span>
+                        <span class="language-icon">🌐</span>
+                    </button>
+                </li>
+                <li><a onclick="showPage('login')" class="login-btn" data-key="login">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 data-key="heroTitle">Welcome to Smart Doctor</h1>
+                    <p data-key="heroSubtitle">Your trusted partner for medical consultations and symptom analysis</p>
+                    <div class="hero-buttons">
+                        <button onclick="showPage('symptoms')" class="btn primary" data-key="checkSymptoms">Check
+                            Symptoms</button>
+                        <button onclick="showPage('register')" class="btn secondary" data-key="getStarted">Get
+                            Started</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2 data-key="ourServices">Our Services</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🩺</div>
+                        <h3 data-key="symptomChecker">Symptom Checker</h3>
+                        <p data-key="symptomCheckerDesc">Get preliminary diagnosis based on your symptoms</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3 data-key="diseaseDatabase">Disease Database</h3>
+                        <p data-key="diseaseDatabaseDesc">Comprehensive information about various diseases</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍⚕️</div>
+                        <h3 data-key="expertConsultations">Expert Consultations</h3>
+                        <p data-key="expertConsultationsDesc">Connect with certified medical professionals</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-key="aboutTitle">About Smart Doctor</h1>
+            </div>
+            <div class="about-content">
+                <div class="about-section">
+                    <h2 data-key="ourMission">Our Mission</h2>
+                    <p data-key="ourMissionText">To provide accessible and reliable medical information to everyone,
+                        empowering individuals to make informed decisions about their health.</p>
+                </div>
+                <div class="about-section">
+                    <h2 data-key="whatWeOffer">What We Offer</h2>
+                    <ul>
+                        <li data-key="aiAnalysis">AI-powered symptom analysis</li>
+                        <li data-key="comprehensiveDatabase">Comprehensive disease database</li>
+                        <li data-key="secureConsultations">Secure medical consultations</li>
+                        <li data-key="healthMonitoring">Health monitoring tools</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-form">
+                    <h1 data-key="loginTitle">Login to Your Account</h1>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail" data-key="emailAddress">Email Address</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword" data-key="password">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn primary full-width" data-key="login">Login</button>
+                    </form>
+                    <div class="auth-links">
+                        <p><span data-key="dontHaveAccount">Don't have an account?</span> <a
+                                onclick="showPage('register')" data-key="signUpHere">Sign up here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register" class="page">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-form">
+                    <h1 data-key="createAccount">Create New Account</h1>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="fullName" data-key="fullName">Full Name</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail" data-key="emailAddress">Email Address</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-key="phoneNumber">Phone Number</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword" data-key="password">Password</label>
+                            <input type="password" id="registerPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword" data-key="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                        <button type="submit" class="btn primary full-width" data-key="createAccount">Create
+                            Account</button>
+                    </form>
+                    <div class="auth-links">
+                        <p><span data-key="alreadyHaveAccount">Already have an account?</span> <a
+                                onclick="showPage('login')" data-key="login">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Symptoms Page
+    <div id="symptoms" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-key="symptomTitle">Symptom Checker</h1>
+                <p data-key="symptomSubtitle">Select your symptoms to get a preliminary analysis</p>
+            </div>
+            <div class="symptoms-container">
+                <form id="symptomsForm">
+                    <div class="symptoms-category">
+                        <h3 data-key="generalSymptoms">General Symptoms</h3>
+                        <div class="symptoms-grid">
+                            <label class="symptom-item">
+                                <input type="checkbox" name="headache" value="headache">
+                                <span data-key="headache">Headache</span>
+                            </label>
+                            <label class="symptom-item">
+                                <input type="checkbox" name="fever" value="fever">
+                                <span data-key="fever">Fever</span>
+                            </label>
+                            <label class="symptom-item">
+                                <input type="checkbox" name="fatigue" value="fatigue">
+                                <span data-key="fatigue">Fatigue</span>
+                            </label>
+                            <label class="symptom-item">
+                                <input type="checkbox" name="dizziness" value="dizziness">
+                                <span data-key="dizziness">Dizziness</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="symptoms-category">
+                        <h3 data-key="respiratorySymptoms">Respiratory Symptoms</h3>
+                        <div class="symptoms-grid">
+                            <label class="symptom-item">
+                                <input type="checkbox" name="cough" value="cough">
+                                <span data-key="cough">Cough</span>
+                            </label>
+                            <label class="symptom-item">
+                                <input type="checkbox" name="breathing" value="shortness_breath">
+                                <span data-key="shortnessBreath">Shortness of Breath</span>
+                            </label>
+                            <label class="symptom-item">
+                                <input type="checkbox" name="throat" value="sore_throat">
+                                <span data-key="soreThroat">Sore Throat</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="symptoms-category">
+                        <h3 data-key="digestiveSymptoms">Digestive Symptoms</h3>
+                        <div class="symptoms-grid">
+                            <label class="symptom-item">
+                                <input type="checkbox" name="nausea" value="nausea">
+                                <span data-key="nausea">Nausea</span>
+                            </label>
+                            <label class="symptom-item">
+                                <input type="checkbox" name="vomiting" value="vomiting">
+                                <span data-key="vomiting">Vomiting</span>
+                            </label>
+                            <label class="symptom-item">
+                                <input type="checkbox" name="diarrhea" value="diarrhea">
+                                <span data-key="diarrhea">Diarrhea</span>
+                            </label>
+                            <label class="symptom-item">
+                                <input type="checkbox" name="abdominal" value="abdominal_pain">
+                                <span data-key="abdominalPain">Abdominal Pain</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn primary full-width" data-key="analyzeSymptoms">Analyze Symptoms</button>
+                </form>
+
+                <div id="results" class="results-container" style="display: none;">
+                    <h3 data-key="analysisResults">Analysis Results</h3>
+                    <div id="resultsContent"></div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Symptoms Page -->
+
+    <!-- Symptoms Page -->
+    <div id="symptoms" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-key="symptomTitle">Symptom Checker</h1>
+                <p data-key="symptomSubtitle">Select your symptoms to get a preliminary analysis</p>
+            </div>
+            <div class="symptoms-container">
+                <form id="symptomsForm">
+                    <div class="symptoms-category">
+                        <h3 data-key="generalSymptoms">General Symptoms</h3>
+                        <div class="symptoms-grid" id="generalSymptomsGrid">
+                            <!-- سيتم تعبئته ديناميكياً من الـ API -->
+                        </div>
+                    </div>
+
+                    <div class="symptoms-category">
+                        <h3 data-key="respiratorySymptoms">Respiratory Symptoms</h3>
+                        <div class="symptoms-grid" id="respiratorySymptomsGrid">
+                            <!-- سيتم تعبئته ديناميكياً من الـ API -->
+                        </div>
+                    </div>
+
+                    <div class="symptoms-category">
+                        <h3 data-key="digestiveSymptoms">Digestive Symptoms</h3>
+                        <div class="symptoms-grid" id="digestiveSymptomsGrid">
+                            <!-- سيتم تعبئته ديناميكياً من الـ API -->
+                        </div>
+                    </div>
+
+                    <!-- في صفحة الأعراض (symptoms.html أو الملف المقابل) -->
+                    <div class="symptoms-category">
+                        <h3 data-key="neurologicalSymptoms">Neurological Symptoms</h3>
+                        <div class="symptoms-grid" id="neurologicalSymptomsGrid">
+                            <!-- سيتم تعبئته ديناميكياً من الـ API -->
+                        </div>
+                    </div>
+
+                    <div class="symptoms-category">
+                        <h3 data-key="dermatologicalSymptoms">Dermatological Symptoms</h3>
+                        <div class="symptoms-grid" id="dermatologicalSymptomsGrid">
+                            <!-- سيتم تعبئته ديناميكياً من الـ API -->
+                        </div>
+                    </div>
+
+                    <div class="symptoms-category">
+                        <h3 data-key="urologicalSymptoms">Urological Symptoms</h3>
+                        <div class="symptoms-grid" id="urologicalSymptomsGrid">
+                            <!-- سيتم تعبئته ديناميكياً من الـ API -->
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn primary full-width" data-key="analyzeSymptoms">Analyze
+                        Symptoms</button>
+                </form>
+
+                <div id="results" class="results-container" style="display: none;">
+                    <h3 data-key="analysisResults">Analysis Results</h3>
+                    <div id="resultsContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diseases Page -->
+    <div id="diseases" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-key="diseasesTitle">Disease Database</h1>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search diseases...">
+                    <button onclick="searchDiseases()" class="btn secondary" data-key="search">Search</button>
+                </div>
+            </div>
+            <div class="diseases-grid" id="diseasesGrid">
+                <!-- Diseases will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-key="contactTitle">Contact Us</h1>
+                <p data-key="contactSubtitle">Get in touch with our medical team</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName" data-key="fullName">Full Name</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail" data-key="emailAddress">Email Address</label>
+                            <input type="email" id="contactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject" data-key="subject">Subject</label>
+                            <select id="contactSubject" required>
+                                <option value="" data-key="selectSubject">Select Subject</option>
+                                <option value="consultation" data-key="medicalConsultation">Medical Consultation
+                                </option>
+                                <option value="technical" data-key="technicalSupport">Technical Support</option>
+                                <option value="feedback" data-key="feedback">Feedback</option>
+                                <option value="other" data-key="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage" data-key="message">Message</label>
+                            <textarea id="contactMessage" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn primary full-width" data-key="sendMessage">Send
+                            Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer - تذييل الصفحة المبسط -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-simple">
+                <!-- حقوق النشر -->
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Smart Doctor. All rights reserved.</p>
+                </div>
+
+                <!-- زر تبديل الوضع الليلي/النهاري -->
+                <div class="footer-theme">
+                    <button class="theme-toggle-btn" onclick="toggleTheme()">
+                        <span class="theme-icon">🌙</span>
+                        <span class="theme-text" data-key="darkMode">Dark Mode</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('mouseover', initLandbot, { once: true });
+        window.addEventListener('touchstart', initLandbot, { once: true });
+        var myLandbot;
+        function initLandbot() {
+            if (!myLandbot) {
+                var s = document.createElement('script');
+                s.type = "module"
+                s.async = true;
+                s.addEventListener('load', function () {
+                    var myLandbot = new Landbot.Livechat({
+                        configUrl: 'https://storage.googleapis.com/landbot.site/v3/H-3273691-DNUDGJEU54NGGGPT/index.json',
+                    });
+                });
+                s.src = 'https://cdn.landbot.io/landbot-3/landbot-3.0.0.mjs';
+                var x = document.getElementsByTagName('script')[0];
+                x.parentNode.insertBefore(s, x);
+            }
+        }
+    </script>
+</body>
+
+</html>
